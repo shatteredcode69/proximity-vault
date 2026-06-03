@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User notes collection - fully isolated by owner
+    match /notes/{noteId} {
+      // Helper function to validate note data
+      function isValidNote(note) {
+        return note.size() <= 3
+          && note.title is string && note.title.size() <= 500
+          && note.content is string && note.content.size() <= 50000
+          && note.createdAt is timestamp
+          && note.ownerId is string;
+      }
+
+      // READ: Only owner can read their notes
+      allow read: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+
+      // CREATE: User can create notes only for themselves
+      allow create: if request.auth != null
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidNote(request.resource.data);
+
+      // UPDATE: Owner can update their notes
+      allow update: if request.auth != null
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid
+        && isValidNote(request.resource.data);
+
+      // DELETE: Owner can delete their notes
+      allow delete: if request.auth != null
+        && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

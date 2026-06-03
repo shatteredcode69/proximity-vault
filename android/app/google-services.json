@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "560076383840",
+    "project_id": "proximity-vault-c195c",
+    "storage_bucket": "proximity-vault-c195c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:560076383840:android:3a49c42e0a5e8f6113c505",
+        "android_client_info": {
+          "package_name": "com.proximityvault.proximity_vault"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "560076383840-1u2fkosrgql5hqbi58gebpmv13tbiogb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCM6RC6m23LXI2hgQAhLeOBH2KjSYDsFfo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "560076383840-1u2fkosrgql5hqbi58gebpmv13tbiogb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "560076383840-d2dnhbfm940rantieetam6t3l4b4f7v2.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.proximityvault.proximityVault"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
